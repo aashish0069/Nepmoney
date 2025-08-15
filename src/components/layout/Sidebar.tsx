@@ -18,8 +18,8 @@ import { useData } from '../../contexts/DataContext';
 import { formatCurrency } from '../../lib/utils';
 
 interface SidebarProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
+  currentPage: string;
+  onPageChange: (page: string) => void;
 }
 
 const navigation = [
@@ -39,16 +39,16 @@ const quickActions = [
   { id: 'export', name: 'Export Data', icon: Download, color: 'text-purple-600 bg-purple-50' },
 ];
 
-export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
+export function Sidebar({ currentPage, onPageChange }: SidebarProps) {
   const { dashboardStats, expenses } = useData();
 
   const handleQuickAction = (actionId: string) => {
     switch (actionId) {
       case 'add-expense':
-        onTabChange('expenses');
+        onPageChange('expenses');
         break;
       case 'add-investment':
-        onTabChange('investments');
+        onPageChange('investments');
         break;
       case 'calculator':
         // Open calculator modal or navigate to calculator
@@ -81,10 +81,10 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
               return (
                 <li key={item.id}>
                   <button
-                    onClick={() => onTabChange(item.id)}
+                    onClick={() => onPageChange(item.id)}
                     className={cn(
                       'w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200',
-                      activeTab === item.id
+                      currentPage === item.id
                         ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border-r-2 border-blue-600 shadow-sm'
                         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white'
                     )}
